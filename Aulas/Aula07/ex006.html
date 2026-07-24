@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos DOM</title>
+    <style>
+        #area{
+            font: normal 30px arial;
+            background-color: rgb(74, 155, 74);
+            color: white;
+            height: 200px;
+            width:  200px;
+            line-height: 200px;
+            text-align: center;
+            margin: auto;
+            margin-top: 50%;
+            border-radius: 100px;
+        }
+    </style>
+</head>
+<body> 
+    <!-- para fazer eventos directo do html é da seguinte forma:
+     
+        <div id="area" onclick="clicar()" onmouseenter="entrar()" onmouseout="sair()">
+            interaja...
+        </div>
+    -->
+    <div id="area">
+        interaja...
+    </div>
+
+    <script>
+        var a = document.getElementById('area')
+        a.addEventListener('click', clicar)
+        a.addEventListener('mouseenter', entrar)
+        a.addEventListener('mouseout', sair)
+
+        function clicar() {
+            a.innerText = 'Clicou Aqui...'
+            a.style.background = 'red'
+        }
+        function entrar() {
+            a.innerText = 'Entrei'
+        }
+        function sair() {
+            a.innerText = 'Sai'
+            a.style.background = 'rgb(74, 155, 74)'
+        }
+    </script>
+</body>
+</html>
